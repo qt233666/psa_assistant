@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>解决方案助手 - 交互原型</title>
+    <meta name="description" content="根据客户需求和汇报目标，生成方案文档和PPT的智能助手">
+    <meta name="keywords" content="解决方案,商业计划书,AI助手,方案生成">
+    <meta property="og:title" content="解决方案助手 - 交互原型">
+    <meta property="og:description" content="根据客户需求和汇报目标，生成方案文档和PPT的智能助手">
+    <meta name="twitter:title" content="解决方案助手 - 交互原型">
+    <meta name="twitter:description" content="根据客户需求和汇报目标，生成方案文档和PPT的智能助手">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+        @layer theme {
+            :root {
+                --primary-color: #2563eb;
+                --secondary-color: #f1f5f9;
+                --accent-color: #059669;
+                --text-primary: #1f2937;
+                --text-secondary: #6b7280;
+                --border-color: #e5e7eb;
+            }
+        }
+
+        @layer base {
+            body { 
+                font-family: 'Inter', sans-serif; 
+                background-color: #f8fafc;
+            }
+        }
+
+        @layer components {
+            .content-bubble { 
+                animation: fadeIn 0.5s ease-in-out; 
+            }
+            .slide-in-right { 
+                animation: slideInFromRight 0.5s forwards; 
+            }
+            .no-scrollbar::-webkit-scrollbar { 
+                display: none; 
+            }
+            .no-scrollbar { 
+                -ms-overflow-style: none; 
+                scrollbar-width: none; 
+            }
+            .sidebar-expanded { 
+                flex-basis: 20%; 
+            }
+            .sidebar-collapsed { 
+                flex-basis: 5%; 
+            }
+            .main-content-full { 
+                flex-basis: 80%; 
+            }
+            .main-content-split { 
+                flex-basis: 28.5%; 
+            }
+            .sidebar-icon { 
+                display: none; 
+            }
+        }
+
+        @layer utilities {
+            @keyframes fadeIn { 
+                from { 
+                    opacity: 0; 
+                    transform: translateY(10px); 
+                } 
+                to { 
+                    opacity: 1; 
+                    transform: translateY(0); 
+                } 
+            }
+            @keyframes slideInFromRight { 
+                from { 
+                    flex-basis: 0%; 
+                    opacity: 0; 
+                } 
+                to { 
+                    flex-basis: 66.5%; 
+                    opacity: 1; 
+                } 
+            }
+            .animate-fadeIn {
+                animation: fadeIn 0.5s ease-in-out;
+            }
+            .sidebar-collapsed .sidebar-text { 
+                display: none; 
+            }
+            .sidebar-collapsed .sidebar-icon { 
+                display: block; 
+                text-align: center; 
+            }
+            .sidebar-collapsed .flex.items-center.space-x-3, 
+            .sidebar-collapsed .flex.items-center.px-4.py-3 { 
+                justify-content: center; 
+                padding-left: 0.5rem; 
+                padding-right: 0.5rem;
+            }
+            .sidebar-collapsed .ml-4 { 
+                margin-left: 0; 
+            }
+        }
+        
+        /* Markdown表格样式 */
+        .markdown-content table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 16px; 
+            margin-bottom: 16px; 
+            font-size: 14px; 
+        } 
+
+        .markdown-content th, 
+        .markdown-content td { 
+            border: 1px solid #dfe2e5; 
+            padding: 8px 12px; 
+            text-align: left; 
+        } 
+
+        .markdown-content th { 
+            background-color: #f6f8fa; 
+            font-weight: 600; 
+        } 
+
+        .markdown-content tr:nth-child(even) { 
+            background-color: #fcfcfc; 
+        }
+        
+        .markdown-content h1, .markdown-content h2, .markdown-content h3 {
+            color: #1f2937;
+        }
+        
+        .markdown-content li {
+            list-style-type: disc;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] h-screen flex flex-col">
+    <div id="root" class="flex-grow"></div>
+    <script type="text/babel" src="utils/workflowState.js"></script>
+    <script type="text/babel" src="components/Sidebar.js"></script>
+    <script type="text/babel" src="components/ChatbotHome.js"></script>
+    <script type="text/babel" src="components/CockpitView.js"></script>
+    <script type="text/babel" src="components/WorkflowCards.js"></script>
+    <script type="text/babel" src="components/CanvasPanel.js"></script>
+    <script type="text/babel" src="components/BiddingFlowView.js"></script>
+    <script type="text/babel" src="components/BiddingCards.js"></script>
+    <script type="text/babel" src="components/BiddingDocumentView.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
